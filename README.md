@@ -1,0 +1,2 @@
+# TechNova-
+DEPI graduation project 
