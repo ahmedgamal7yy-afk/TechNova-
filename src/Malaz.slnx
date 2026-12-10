@@ -1,5 +1,0 @@
-<Solution>
-  <Project Path="Malaz.BLL/Malaz.BLL.csproj" />
-  <Project Path="Malaz.DAL/Malaz.DAL.csproj" />
-  <Project Path="Malaz.PL/Malaz.PL.csproj" />
-</Solution>
