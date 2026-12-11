@@ -1,0 +1,41 @@
+﻿@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="ad-wrap">
+    <div class="ad-head">
+        <div>
+            <div class="ad-kicker">Administration</div>
+            <h1 class="ad-title">Admin Dashboard</h1>
+            <p class="ad-sub">Manage the hospital network that patients search and reserve beds from.</p>
+        </div>
+    </div>
+
+    <div class="ad-grid">
+        <a class="ad-card" asp-controller="AdminHospitalTypes" asp-action="Index">
+            <div class="ad-card-icon"><i class="fa-solid fa-layer-group"></i></div>
+            <h3>Hospital Types</h3>
+            <p>Add and edit hospital categories such as government, private or university.</p>
+        </a>
+
+        <a class="ad-card" asp-controller="AdminHospitals" asp-action="Index">
+            <div class="ad-card-icon"><i class="fa-solid fa-hospital"></i></div>
+            <h3>Hospitals</h3>
+            <p>Add hospitals, set their location and activate or deactivate them.</p>
+        </a>
+
+        <a class="ad-card" asp-controller="AdminDepartments" asp-action="Index">
+            <div class="ad-card-icon"><i class="fa-solid fa-bed-pulse"></i></div>
+            <h3>Departments</h3>
+            <p>Manage ICU, NICU, Emergency and other units for each hospital.</p>
+        </a>
+
+        <a class="ad-card" asp-controller="AdminReception" asp-action="Index">
+            <div class="ad-card-icon"><i class="fa-solid fa-user-nurse"></i></div>
+            <h3>Reception Accounts</h3>
+            <p>Create reception staff accounts and link each one to a hospital.</p>
+        </a>
+    </div>
+</div>

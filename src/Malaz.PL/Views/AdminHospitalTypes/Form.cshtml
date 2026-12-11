@@ -1,0 +1,37 @@
+﻿@model Malaz.PL.ViewModels.Admin.HospitalTypeFormViewModel
+
+@{
+    var isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Edit Hospital Type" : "Add Hospital Type";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="ad-wrap">
+    <div class="ad-head">
+        <div>
+            <div class="ad-kicker">Hospital Types</div>
+            <h1 class="ad-title">@ViewData["Title"]</h1>
+        </div>
+    </div>
+
+    <div class="ad-form-card">
+        <form method="post"
+              asp-action="@(isEdit ? "Edit" : "Create")"
+              asp-route-id="@(isEdit ? Model.Id : (int?)null)">
+
+            <label class="ad-label" asp-for="Name"></label>
+            <input class="ad-input" asp-for="Name" placeholder="e.g. Government" autofocus />
+            <span class="ad-error" asp-validation-for="Name"></span>
+
+            <div class="ad-form-actions">
+                <button type="submit" class="ad-btn">@(isEdit ? "Save Changes" : "Add Type")</button>
+                <a class="ad-btn ad-btn-ghost" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

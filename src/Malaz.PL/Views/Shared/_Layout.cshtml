@@ -1,0 +1,328 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Malaz</title>
+    <script type="importmap"></script>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700&display=swap" rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/Malaz.PL.styles.css" asp-append-version="true" />
+
+    <style>
+            :root {
+                --ml-bg-start: #e6e9f6;
+                --ml-bg-mid: #d3d7ea;
+                --ml-bg-end: #c4c8de;
+                --ml-primary: #5d65c9;
+                --ml-primary-hover: #4d55b8;
+                --ml-lavender: #aeb6f2;
+                --ml-ink: #111827;
+                --ml-muted: #6b7280;
+                --ml-border: rgba(93, 101, 201, 0.14);
+            }
+
+            html, body {
+                height: 100%;
+                margin: 0;
+                padding: 0;
+                font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+                color: var(--ml-ink);
+                background: radial-gradient(circle at 20% 15%, var(--ml-bg-start) 0%, var(--ml-bg-mid) 55%, var(--ml-bg-end) 100%);
+                background-attachment: fixed;
+                overflow-x: hidden;
+            }
+
+            .ml-app-shell {
+                min-height: 100vh;
+                display: flex;
+                flex-direction: column;
+            }
+
+            /* Header & Navbar */
+            .ml-navbar {
+                background: rgba(255, 255, 255, 0.88);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--ml-border);
+                box-shadow: 0 4px 20px rgba(45, 42, 95, 0.05);
+                padding: 12px 0;
+                position: sticky;
+                top: 0;
+                z-index: 1030;
+            }
+
+            .ml-brand-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                text-decoration: none;
+                font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+                font-size: 19px;
+                font-weight: 700;
+                letter-spacing: -0.02em;
+                color: var(--ml-ink);
+                white-space: nowrap;
+            }
+
+            .ml-brand-link:hover {
+                color: var(--ml-primary);
+            }
+
+            .ml-brand-mark {
+                width: 34px;
+                height: 34px;
+                border-radius: 50%;
+                background: linear-gradient(145deg, #bcc3f5 0%, #7d86dc 100%);
+                color: #ffffff;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                box-shadow: 0 4px 12px rgba(93, 101, 201, 0.25);
+                flex-shrink: 0;
+            }
+
+            .ml-nav-link {
+                font-size: 14px;
+                font-weight: 500;
+                color: #4b5563 !important;
+                padding: 7px 14px !important;
+                border-radius: 8px;
+                transition: color 0.15s ease, background-color 0.15s ease;
+                white-space: nowrap;
+            }
+
+            .ml-nav-link:hover,
+            .ml-nav-link.active {
+                color: var(--ml-primary) !important;
+                background-color: rgba(93, 101, 201, 0.08);
+            }
+
+            .ml-user-greeting {
+                font-size: 13.5px;
+                font-weight: 500;
+                color: var(--ml-muted);
+                padding: 7px 12px;
+                white-space: nowrap;
+            }
+
+            .ml-user-greeting strong {
+                color: var(--ml-ink);
+                font-weight: 600;
+            }
+
+            .ml-btn-nav-ghost {
+                font-size: 14px;
+                font-weight: 600;
+                color: var(--ml-primary);
+                background: transparent;
+                border: none;
+                padding: 8px 14px;
+                border-radius: 9px;
+                text-decoration: none;
+                transition: background-color 0.15s ease, color 0.15s ease;
+                white-space: nowrap;
+                cursor: pointer;
+            }
+
+            .ml-btn-nav-ghost:hover {
+                background-color: rgba(93, 101, 201, 0.10);
+                color: var(--ml-primary-hover);
+            }
+
+            .ml-btn-nav-primary {
+                font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+                font-size: 13.5px;
+                font-weight: 600;
+                color: #ffffff !important;
+                background-color: var(--ml-primary);
+                border: none;
+                padding: 8px 18px;
+                border-radius: 9px;
+                text-decoration: none;
+                box-shadow: 0 6px 16px rgba(93, 101, 201, 0.24);
+                transition: background-color 0.15s ease, transform 0.15s ease;
+                white-space: nowrap;
+                display: inline-flex;
+                align-items: center;
+            }
+
+            .ml-btn-nav-primary:hover {
+                background-color: var(--ml-primary-hover);
+                transform: translateY(-1px);
+                color: #ffffff !important;
+            }
+
+            /* Main Area */
+            .ml-main-wrap {
+                flex: 1 0 auto;
+                display: flex;
+                flex-direction: column;
+            }
+
+            .ml-page-surface {
+                background: #ffffff;
+                border-radius: 24px;
+                padding: 32px;
+                margin: 28px auto;
+                box-shadow: 0 20px 50px -12px rgba(45, 42, 95, 0.14);
+                border: 1px solid rgba(255, 255, 255, 0.8);
+            }
+
+            /* Quiet Footer */
+            .ml-footer {
+                margin-top: auto;
+                padding: 16px 0;
+                background: rgba(255, 255, 255, 0.65);
+                backdrop-filter: blur(8px);
+                border-top: 1px solid var(--ml-border);
+                font-size: 13px;
+                color: var(--ml-muted);
+            }
+
+            .ml-footer-inner {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 10px;
+            }
+
+            .ml-footer a {
+                color: var(--ml-primary);
+                font-weight: 500;
+                text-decoration: none;
+            }
+
+            .ml-footer a:hover {
+                text-decoration: underline;
+            }
+
+            .navbar-toggler {
+                border-color: rgba(93, 101, 201, 0.25);
+            }
+
+            .navbar-toggler:focus {
+                box-shadow: 0 0 0 3px rgba(93, 101, 201, 0.18);
+            }
+    </style>
+</head>
+<body>
+    @{
+        var currentController = ViewContext.RouteData.Values["controller"]?.ToString();
+        var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+        var isAuthPage = string.Equals(currentController, "Account", StringComparison.OrdinalIgnoreCase);
+    }
+
+    <div class="ml-app-shell">
+        <header>
+            <nav class="navbar navbar-expand-sm ml-navbar">
+                <div class="container">
+                    <a class="ml-brand-link" asp-area="" asp-controller="Home" asp-action="Index">
+                        <span class="ml-brand-mark" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" fill="currentColor" viewBox="0 0 16 16">
+                                <path d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5z" />
+                            </svg>
+                        </span>
+                        <span>Malaz</span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between align-items-center ms-sm-4">
+                        <ul class="navbar-nav gap-1">
+                            <li class="nav-item">
+                                <a class="nav-link ml-nav-link @(currentController == "Home" && currentAction == "Index" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Index">Home</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ml-nav-link @(currentController == "Home" && currentAction == "About" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="About">About Us</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link ml-nav-link @(currentController == "Home" && currentAction == "Contact" ? "active" : "")"
+                                   asp-area="" asp-controller="Home" asp-action="Contact">Contact Us</a>
+                            </li>
+                                                        @if (User.IsInRole("Admin"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link ml-nav-link @((currentController ?? "").StartsWith("Admin") ? "active" : "")"
+                                       asp-area="" asp-controller="Admin" asp-action="Index">Admin</a>
+                                </li>
+                            }
+                            @if (User.IsInRole("Patient"))
+                            {
+                                <li class="nav-item">
+                                    <a class="nav-link ml-nav-link @(currentController == "Reservations" ? "active" : "")"
+                                       asp-area="" asp-controller="Reservations" asp-action="Index">My Reservations</a>
+                                </li>
+                            }
+                        </ul>
+
+                        <ul class="navbar-nav align-items-sm-center gap-2 mt-2 mt-sm-0">
+                            @if (User.Identity?.IsAuthenticated == true)
+                            {
+                                <li class="nav-item">
+                                    <span class="ml-user-greeting">Hello, <strong>@User.Identity.Name</strong></span>
+                                </li>
+                                <li class="nav-item">
+                                    <form asp-area="" asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        @Html.AntiForgeryToken()
+                                        <button type="submit" class="ml-btn-nav-ghost">Logout</button>
+                                    </form>
+                                </li>
+                            }
+                            else
+                            {
+                                <li class="nav-item">
+                                    <a class="ml-btn-nav-ghost" asp-area="" asp-controller="Account" asp-action="Login">Log in</a>
+                                </li>
+                                <li class="nav-item">
+                                    <a class="ml-btn-nav-primary" asp-area="" asp-controller="Account" asp-action="Register">Create Account</a>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main role="main" class="ml-main-wrap">
+            @if (isAuthPage)
+            {
+                @RenderBody()
+            }
+            else
+            {
+                <div class="container">
+                    <div class="ml-page-surface">
+                        @RenderBody()
+                    </div>
+                </div>
+            }
+        </main>
+        =
+        <footer class="ml-footer">
+            <div class="container ml-footer-inner">
+                <span>&copy; 2026 Malaz — Hospital Bed Availability</span>
+                <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacy Policy</a>
+            </div>
+        </footer>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

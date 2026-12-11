@@ -1,0 +1,340 @@
+﻿@{
+    ViewData["Title"] = "About Us";
+}
+
+<style>
+    .ml-about-wrap {
+        padding: 28px 0 40px;
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    .ml-about-surface {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 36px;
+        box-shadow: 0 22px 54px -14px rgba(45, 42, 95, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        margin-bottom: 28px;
+    }
+
+    .ml-about-kicker {
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #5d65c9;
+        margin-bottom: 10px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .ml-about-kicker span.muted {
+        color: #6b7280;
+        font-weight: 500;
+    }
+
+    .ml-about-hero-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: clamp(1.75rem, 3vw, 2.35rem);
+        line-height: 1.18;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #111827;
+        margin: 0 0 16px;
+        text-wrap: balance;
+    }
+
+    .ml-about-lead {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #4b5563;
+        margin: 0 0 26px;
+    }
+
+    .ml-about-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        background-color: #5d65c9;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 10px 22px rgba(93, 101, 201, 0.26);
+        transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .ml-about-btn-primary:hover {
+        background-color: #4d55b8;
+        transform: translateY(-1px);
+    }
+
+    .ml-about-btn-soft {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 22px;
+        border-radius: 10px;
+        background-color: rgba(93, 101, 201, 0.10);
+        color: #4d55b8 !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+
+    .ml-about-btn-soft:hover {
+        background-color: rgba(93, 101, 201, 0.16);
+    }
+
+    .ml-about-photo-box {
+        position: relative;
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(145deg, #bcc3f5 0%, #8d97e6 100%);
+        min-height: 290px;
+        height: 100%;
+    }
+
+    .ml-about-photo-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .ml-about-photo-scrim {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 36px 20px 16px;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.72), transparent);
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 12.5px;
+        font-weight: 500;
+    }
+
+    .ml-about-section-heading {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 10px;
+    }
+
+    .ml-about-body {
+        font-size: 15px;
+        line-height: 1.7;
+        color: #4b5563;
+        margin: 0;
+    }
+
+    .ml-about-divider {
+        border-top: 1px solid #e5e7eb;
+        margin: 24px 0;
+    }
+
+    .ml-step-item {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 20px;
+    }
+
+    .ml-step-item.first {
+        border-top-color: rgba(93, 101, 201, 0.45);
+    }
+
+    .ml-step-num {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #5d65c9;
+        display: block;
+        margin-bottom: 10px;
+    }
+
+    .ml-step-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 17px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 8px;
+    }
+
+    .ml-about-cta {
+        border-radius: 28px;
+        background: linear-gradient(145deg, #bcc3f5 0%, #8d97e6 100%);
+        padding: 34px 36px;
+        box-shadow: 0 24px 56px -14px rgba(45, 42, 95, 0.22);
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .ml-about-cta-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        background: #ffffff;
+        color: #5b63c8;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 22px rgba(49, 46, 129, 0.16);
+        flex-shrink: 0;
+    }
+
+    .ml-about-btn-white {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 10px;
+        background: #ffffff;
+        color: #4d55b8 !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 10px 24px rgba(39, 42, 102, 0.18);
+        transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .ml-about-btn-white:hover {
+        background: #f8fafc;
+        transform: translateY(-1px);
+    }
+
+    @@media (max-width: 768px) {
+        .ml-about-surface, .ml-about-cta {
+            padding: 24px;
+            border-radius: 22px;
+        }
+    }
+</style>
+
+<div class="ml-about-wrap">
+    <!-- Hero Split -->
+    <section class="ml-about-surface">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-6 d-flex flex-column justify-content-center">
+                <div class="ml-about-kicker">
+                    <span>About Malaz</span>
+                    <span>&middot;</span>
+                    <span class="muted">Real-Time Bed Coordination</span>
+                </div>
+                <h1 class="ml-about-hero-title">
+                    Connecting patients to critical care when every minute matters.
+                </h1>
+                <p class="ml-about-lead">
+                    During urgent medical situations, families and paramedics should never lose time calling hospital after hospital. Malaz provides clear, live visibility into bed capacity and fast emergency admission routing.
+                </p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a asp-controller="Account" asp-action="Register" class="ml-about-btn-primary">
+                        Create Account
+                    </a>
+                    <a asp-controller="Home" asp-action="Contact" class="ml-about-btn-soft">
+                        Contact Us
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="ml-about-photo-box">
+                    <img src="~/images/about-hospital-care.jpg" alt="Modern hospital recovery room with prepared inpatient bed" />
+                    <div class="ml-about-photo-scrim">
+                        Prepared ward &amp; ICU beds &middot; Verified before arrival
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Malaz & Mission -->
+    <section class="ml-about-surface">
+        <div class="row g-4 align-items-center">
+            <div class="col-lg-5">
+                <div class="ml-about-photo-box" style="min-height: 260px;">
+                    <img src="~/images/about-hospital-reception.jpg" alt="Hospital admissions coordinator confirming bed availability" />
+                </div>
+            </div>
+            <div class="col-lg-7 ps-lg-4">
+                <h2 class="ml-about-section-heading">Why Malaz?</h2>
+                <p class="ml-about-body">
+                    During critical medical emergencies, patients and families often lose valuable time calling or visiting multiple hospitals just to check whether a bed is open. Malaz replaces guesswork with clear, real-time visibility into nearby hospital capacities.
+                </p>
+
+                <div class="ml-about-divider"></div>
+
+                <h2 class="ml-about-section-heading">Our Mission</h2>
+                <p class="ml-about-body">
+                    To streamline emergency hospital admission by connecting patients directly with nearby hospitals and enabling reception teams to confirm and prepare beds before the patient arrives.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- How Malaz Works -->
+    <section class="ml-about-surface">
+        <div class="mb-4">
+            <div class="ml-about-kicker" style="margin-bottom: 6px;">Admission Workflow</div>
+            <h2 class="ml-about-section-heading" style="font-size: 26px; margin-bottom: 0;">How Malaz Works</h2>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="ml-step-item first">
+                    <span class="ml-step-num">01.</span>
+                    <h3 class="ml-step-title">Search Available Beds</h3>
+                    <p class="ml-about-body" style="font-size: 14.5px;">
+                        Browse nearby participating hospitals and filter by medical department to see live bed availability.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ml-step-item">
+                    <span class="ml-step-num">02.</span>
+                    <h3 class="ml-step-title">Request a Bed Hold</h3>
+                    <p class="ml-about-body" style="font-size: 14.5px;">
+                        Submit a fast reservation request using your verified Malaz account to hold an available bed.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ml-step-item">
+                    <span class="ml-step-num">03.</span>
+                    <h3 class="ml-step-title">Reception Confirmation</h3>
+                    <p class="ml-about-body" style="font-size: 14.5px;">
+                        Hospital reception staff confirm the booking promptly so the medical team is ready upon arrival.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="ml-about-cta">
+        <div class="d-flex align-items-start gap-3">
+            <div class="ml-about-cta-icon" aria-hidden="true">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5z"/>
+                </svg>
+            </div>
+            <div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:22px; font-weight:700; color:#ffffff; margin:0 0 4px;">
+                    Need Assistance or Hospital Onboarding?
+                </h2>
+                <p style="font-size:14.5px; color:rgba(255,255,255,0.92); margin:0;">
+                    Reach out to our team for patient support, emergency coordination, or hospital network inquiries.
+                </p>
+            </div>
+        </div>
+
+        <a asp-controller="Home" asp-action="Contact" class="ml-about-btn-white">
+            Contact Us
+        </a>
+    </section>
+</div>

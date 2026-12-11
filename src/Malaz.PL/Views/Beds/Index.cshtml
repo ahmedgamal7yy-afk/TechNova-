@@ -1,0 +1,815 @@
+﻿@model Malaz.PL.ViewModels.Beds.SearchBedsViewModel
+@using Malaz.DAL.Enums
+
+@{
+    ViewData["Title"] = "Available Beds";
+    var totalOpenBeds = Model.Results?.Sum(r => r.AvailableBedsCount) ?? 0;
+    var fastestMinutes = (Model.Results != null && Model.Results.Count > 0)
+        ? Model.Results.Min(r => r.EstimatedArrivalMinutes)
+        : 0;
+}
+
+<style>
+    .ml-beds-wrap {
+        padding: 24px 0 46px;
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    .ml-beds-shell {
+        background: #ffffff;
+        border-radius: 28px;
+        overflow: hidden;
+        box-shadow: 0 26px 60px -14px rgba(45, 42, 95, 0.18);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        margin-bottom: 24px;
+    }
+
+    .ml-beds-hero-left {
+        padding: 34px 36px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+    }
+
+    .ml-beds-hero-right {
+        position: relative;
+        min-height: 290px;
+        background: linear-gradient(145deg, #bcc3f5 0%, #7d86dc 100%);
+        overflow: hidden;
+    }
+
+        .ml-beds-hero-right img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+    .ml-beds-hero-scrim {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 46px 24px 20px;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.86) 0%, rgba(15, 23, 42, 0.36) 60%, transparent 100%);
+        color: #ffffff;
+    }
+
+    .ml-beds-plus {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #bcc3f5 0%, #7d86dc 100%);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 8px 18px rgba(93, 101, 201, 0.25);
+        flex-shrink: 0;
+    }
+
+    .ml-beds-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #111827;
+        margin: 0 0 10px;
+        text-wrap: balance;
+    }
+
+    .ml-location-bar {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+
+    .ml-locate-btn {
+        background: #ffffff;
+        border: 1px solid #cbd5e1;
+        color: #5d65c9;
+        font-weight: 600;
+        font-size: 11.5px;
+        border-radius: 8px;
+        padding: 3px 9px;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+        .ml-locate-btn:hover {
+            background: rgba(93, 101, 201, 0.08);
+            border-color: #5d65c9;
+        }
+
+    /* Interactive Department Quick Tabs */
+    .ml-dept-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-top: 18px;
+    }
+
+    .ml-dept-tab {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1.5px solid #e2e8f0;
+        background: #f8fafc;
+        color: #1e293b;
+        text-align: left;
+        cursor: pointer;
+        transition: all 0.15s ease;
+    }
+
+        .ml-dept-tab:hover {
+            background: #eef0fc;
+            border-color: #aeb6f2;
+        }
+
+        .ml-dept-tab.is-active {
+            background: #5d65c9;
+            border-color: #5d65c9;
+            color: #ffffff;
+            box-shadow: 0 10px 22px rgba(93, 101, 201, 0.28);
+        }
+
+    .ml-dept-tab-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 9px;
+        background: #eef0fc;
+        color: #5d65c9;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .ml-dept-tab.is-active .ml-dept-tab-icon {
+        background: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+    }
+
+    .ml-summary-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        padding-top: 18px;
+        margin-top: 22px;
+        border-top: 1px solid #f1f5f9;
+    }
+
+    .ml-summary-cell + .ml-summary-cell {
+        border-left: 1px solid #f1f5f9;
+        padding-left: 14px;
+    }
+
+    .ml-summary-num {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 20px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        display: block;
+        line-height: 1.2;
+    }
+
+    /* Refine Toolbar */
+    .ml-filter-bar {
+        background: #f8f9fe;
+        border-top: 1px solid #e5e7eb;
+        padding: 20px 36px;
+    }
+
+    .ml-filter-label {
+        display: block;
+        font-size: 12px;
+        font-weight: 600;
+        color: #4b5563;
+        margin-bottom: 6px;
+    }
+
+    .ml-filter-select {
+        width: 100%;
+        border-radius: 12px;
+        border: 1.5px solid #e2e8f0;
+        background-color: #ffffff;
+        padding: 10px 14px;
+        font-size: 14px;
+        font-weight: 500;
+        color: #111827;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .ml-filter-select:focus {
+            outline: none;
+            border-color: #5d65c9;
+            box-shadow: 0 0 0 3px rgba(93, 101, 201, 0.12);
+        }
+
+    .ml-reset-btn {
+        width: 100%;
+        border-radius: 12px;
+        border: 1.5px solid #e2e8f0;
+        background: #ffffff;
+        color: #374151;
+        font-size: 14px;
+        font-weight: 600;
+        padding: 10px 16px;
+        cursor: pointer;
+        transition: background-color 0.15s ease;
+    }
+
+        .ml-reset-btn:hover {
+            background: #f1f5f9;
+        }
+
+    /* Empty / Initial Panel */
+    .ml-beds-panel {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 32px 34px;
+        box-shadow: 0 20px 50px -14px rgba(45, 42, 95, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .ml-art-box {
+        border-radius: 22px;
+        background: linear-gradient(145deg, #eef0fc 0%, #dce0fa 50%, #c7cef7 100%);
+        padding: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+
+    /* Hospital Result Card */
+    .ml-hosp-card {
+        background: #ffffff;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 42px -14px rgba(45, 42, 95, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+        .ml-hosp-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 24px 52px -12px rgba(93, 101, 201, 0.22);
+        }
+
+        .ml-hosp-card.is-top {
+            border-color: rgba(141, 151, 230, 0.7);
+        }
+
+    .ml-hosp-head {
+        padding: 22px 24px 14px;
+    }
+
+    .ml-hosp-card.is-top .ml-hosp-head {
+        background: linear-gradient(90deg, #eef0fc 0%, #f6f7fe 55%, #ffffff 100%);
+    }
+
+    .ml-hosp-icon {
+        width: 40px;
+        height: 40px;
+        border-radius: 12px;
+        background: #eef0fc;
+        color: #5d65c9;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .ml-hosp-kicker {
+        font-size: 12px;
+        font-weight: 600;
+        color: #5d65c9;
+        margin-bottom: 3px;
+    }
+
+    .ml-hosp-name {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0;
+    }
+
+    .ml-beds-count {
+        text-align: right;
+        flex-shrink: 0;
+    }
+
+    .ml-beds-num {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #047857;
+        line-height: 1;
+        display: block;
+    }
+
+    .ml-beds-unit {
+        font-size: 11px;
+        font-weight: 600;
+        color: #047857;
+        display: block;
+        margin-top: 2px;
+    }
+
+    .ml-capacity-track {
+        width: 56px;
+        height: 6px;
+        border-radius: 999px;
+        background: #d1fae5;
+        margin-top: 6px;
+        margin-left: auto;
+        overflow: hidden;
+    }
+
+    .ml-capacity-fill {
+        height: 100%;
+        border-radius: 999px;
+        background: #10b981;
+    }
+
+    .ml-hosp-body {
+        padding: 6px 24px 24px;
+    }
+
+    .ml-metrics-strip {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        border-top: 1px solid #f1f5f9;
+        border-bottom: 1px solid #f1f5f9;
+        padding: 12px 0;
+        margin-bottom: 16px;
+    }
+
+    .ml-metric-cell {
+        padding-right: 14px;
+    }
+
+        .ml-metric-cell + .ml-metric-cell {
+            padding-right: 0;
+            padding-left: 16px;
+            border-left: 1px solid #f1f5f9;
+        }
+
+    .ml-metric-label {
+        display: block;
+        font-size: 11.5px;
+        color: #6b7280;
+    }
+
+    .ml-metric-val {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14.5px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #111827;
+    }
+
+    .ml-reserve-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        width: 100%;
+        padding: 12px 18px;
+        border-radius: 10px;
+        background-color: #5d65c9;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 8px 20px rgba(93, 101, 201, 0.24);
+        transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+        .ml-reserve-btn:hover {
+            background-color: #4d55b8;
+            transform: translateY(-1px);
+        }
+
+    @@media (max-width: 575px) {
+        .ml-dept-tabs {
+            grid-template-columns: 1fr;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .ml-beds-hero-left, .ml-filter-bar, .ml-beds-panel {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="ml-beds-wrap">
+    <!-- Split Signature Hero + Filter Toolbar -->
+    <section class="ml-beds-shell">
+        <div class="row g-0 align-items-stretch">
+            <div class="col-lg-7 ml-beds-hero-left">
+                <div>
+                    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+                        <div class="d-flex align-items-center gap-2">
+                            <span class="ml-beds-plus" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5z" />
+                                </svg>
+                            </span>
+                            <span style="font-size:12.5px; font-weight:600; color:#5d65c9;">
+                                Real-Time Bed Routing &middot; Hospital Network
+                            </span>
+                        </div>
+
+                        <div class="ml-location-bar">
+                            <span id="locationIcon" class="d-inline-flex align-items-center text-secondary" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10" /><line x1="22" x2="18" y1="12" y2="12" /><line x1="6" x2="2" y1="12" y2="12" /><line x1="12" x2="12" y1="6" y2="2" /><line x1="12" x2="12" y1="22" y2="18" /></svg>
+                            </span>
+                            <span id="locationStatus" class="text-muted fw-medium">Detecting browser location...</span>
+                            <button type="button" id="detectLocationBtn" class="ml-locate-btn" title="Refresh current browser location">
+                                Locate
+                            </button>
+                        </div>
+                    </div>
+
+                    <h1 class="ml-beds-title">Find Available Hospital Beds</h1>
+                    <p class="text-muted mb-0" style="font-size: 14.5px; line-height: 1.6; max-width: 540px;">
+                        Pick a specialized care unit below to view live hospital availability, distance, and estimated arrival times from your current location.
+                    </p>
+
+                    <!-- Interactive Care Unit Buttons with built-in Lucide SVG icons -->
+                    <div class="ml-dept-tabs">
+                        <button type="button" onclick="pickDepartment('Intensive Care Unit')" class="ml-dept-tab @(Model.SelectedDepartment == "Intensive Care Unit" ? "is-active" : "")">
+                            <span class="ml-dept-tab-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" /><path d="M3.22 12H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27" /></svg>
+                            </span>
+                            <span>
+                                <strong class="d-block" style="font-size:13px; line-height:1.25;">ICU</strong>
+                                <small class="d-block" style="font-size:11.5px; opacity:0.84;">Critical Care</small>
+                            </span>
+                        </button>
+                        <button type="button" onclick="pickDepartment('Neonatal Incubators')" class="ml-dept-tab @(Model.SelectedDepartment == "Neonatal Incubators" ? "is-active" : "")">
+                            <span class="ml-dept-tab-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 12h.01" /><path d="M15 12h.01" /><path d="M10 16c.5.3 1.2.5 2 .5s1.5-.2 2-.5" /><path d="M19 6.3a9 9 0 0 1 1.8 3.9 2 2 0 0 1 0 3.6 9 9 0 0 1-17.6 0 2 2 0 0 1 0-3.6A9 9 0 0 1 12 3c2 0 3.5 1.1 3.5 2.5s-.9 2.5-2 2.5c-.8 0-1.5-.4-1.5-1" /></svg>
+                            </span>
+                            <span>
+                                <strong class="d-block" style="font-size:13px; line-height:1.25;">NICU</strong>
+                                <small class="d-block" style="font-size:11.5px; opacity:0.84;">Neonatal Care</small>
+                            </span>
+                        </button>
+                        <button type="button" onclick="pickDepartment('Emergency')" class="ml-dept-tab @(Model.SelectedDepartment == "Emergency" ? "is-active" : "")">
+                            <span class="ml-dept-tab-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z" /></svg>
+                            </span>
+                            <span>
+                                <strong class="d-block" style="font-size:13px; line-height:1.25;">Emergency</strong>
+                                <small class="d-block" style="font-size:11.5px; opacity:0.84;">Urgent Triage</small>
+                            </span>
+                        </button>
+                        <button type="button" onclick="pickDepartment('Burns')" class="ml-dept-tab @(Model.SelectedDepartment == "Burns" ? "is-active" : "")">
+                            <span class="ml-dept-tab-icon" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /><path d="M9 12h6" /><path d="M12 9v6" /></svg>
+                            </span>
+                            <span>
+                                <strong class="d-block" style="font-size:13px; line-height:1.25;">Burns</strong>
+                                <small class="d-block" style="font-size:11.5px; opacity:0.84;">Specialized Care</small>
+                            </span>
+                        </button>
+                    </div>
+                </div>
+
+                @if (Model.HasSearched && Model.Results != null)
+                {
+                    <div class="ml-summary-row">
+                        <div class="ml-summary-cell">
+                            <span class="ml-metric-label">Matching Hospitals</span>
+                            <span class="ml-summary-num text-dark">@Model.Results.Count</span>
+                        </div>
+                        <div class="ml-summary-cell">
+                            <span class="ml-metric-label">Total Beds Open</span>
+                            <span class="ml-summary-num" style="color:#047857;">@totalOpenBeds</span>
+                        </div>
+                        <div class="ml-summary-cell">
+                            <span class="ml-metric-label">Fastest Arrival</span>
+                            <span class="ml-summary-num" style="color:#5d65c9;">@(fastestMinutes > 0 ? $"{fastestMinutes} min" : "—")</span>
+                        </div>
+                    </div>
+                }
+            </div>
+
+            <div class="col-lg-5 ml-beds-hero-right">
+                <img src="~/images/hero-icu-suite.jpg" alt="Modern hospital critical care bed unit" />
+                <div class="ml-beds-hero-scrim" aria-hidden="true">
+                    <svg viewBox="0 0 280 28" style="width:100%; height:24px; margin-bottom:6px;" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M0 16 H72 L84 16 L90 7 L97 23 L105 3 L113 22 L119 16 H280" stroke="#a5b4fc" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                    <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:14.5px; font-weight:700;">
+                        @(string.IsNullOrWhiteSpace(Model.SelectedDepartment) ? "Specialized Medical Units" : Model.SelectedDepartment)
+                    </div>
+                    <div style="font-size:12px; opacity:0.85;">
+                        Live bed coordination &amp; direct hospital reception requests
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Refine Search Form -->
+        <div class="ml-filter-bar">
+            <form id="searchBedsForm" asp-action="Index" method="get" class="row g-3 align-items-end">
+                <input type="hidden" asp-for="UserLat" id="userLatInput" />
+                <input type="hidden" asp-for="UserLng" id="userLngInput" />
+
+                <div class="@(string.IsNullOrWhiteSpace(Model.SelectedDepartment) ? "col-md-6" : "col-md-4")">
+                    <label asp-for="SelectedDepartment" class="ml-filter-label">1. Medical Department</label>
+                    <select asp-for="SelectedDepartment"
+                            asp-items="Model.Departments"
+                            class="ml-filter-select"
+                            onchange="submitWithBrowserLocation()">
+                        <option value="">-- Choose a Department --</option>
+                    </select>
+                    <span asp-validation-for="SelectedDepartment" class="text-danger small"></span>
+                </div>
+
+                @if (!string.IsNullOrWhiteSpace(Model.SelectedDepartment))
+                {
+                    <div class="col-md-3">
+                        <label asp-for="HospitalTypeId" class="ml-filter-label">Hospital Type</label>
+                        <select asp-for="HospitalTypeId"
+                                asp-items="Model.HospitalTypes"
+                                class="ml-filter-select"
+                                onchange="submitWithBrowserLocation()">
+                            <option value="">All Hospital Types</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-3">
+                        <label asp-for="BedType" class="ml-filter-label">Bed Type</label>
+                        <select asp-for="BedType"
+                                asp-items="Html.GetEnumSelectList<BedType>()"
+                                class="ml-filter-select"
+                                onchange="submitWithBrowserLocation()">
+                            <option value="">All Bed Types</option>
+                        </select>
+                    </div>
+
+                    <div class="col-md-2">
+                        <button type="button" onclick="resetFilters()" class="ml-reset-btn">
+                            Reset
+                        </button>
+                    </div>
+                }
+            </form>
+        </div>
+    </section>
+
+    <!-- Results Section -->
+    @if (!Model.HasSearched)
+    {
+        <section class="ml-beds-panel">
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-5">
+                    <div class="ml-art-box">
+                        <svg viewBox="0 0 320 220" style="width:100%; max-width:290px; height:auto;" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <ellipse cx="160" cy="192" rx="122" ry="14" fill="#9da6ea" fill-opacity="0.35" />
+                            <path d="M 42 168 C 72 126, 118 148, 154 114 C 186 84, 210 108, 248 76" stroke="#5d65c9" stroke-width="3.5" stroke-dasharray="6 6" stroke-linecap="round" />
+                            <circle cx="42" cy="168" r="11" fill="#ffffff" stroke="#5d65c9" stroke-width="3" />
+                            <circle cx="42" cy="168" r="4.5" fill="#5d65c9" />
+                            <rect x="166" y="64" width="96" height="114" rx="14" fill="#ffffff" />
+                            <rect x="182" y="42" width="64" height="30" rx="8" fill="#5d65c9" />
+                            <rect x="210" y="48" width="8" height="18" rx="2.5" fill="#ffffff" />
+                            <rect x="205" y="53" width="18" height="8" rx="2.5" fill="#ffffff" />
+                            <rect x="182" y="86" width="24" height="18" rx="4" fill="#e0e4fb" />
+                            <rect x="222" y="86" width="24" height="18" rx="4" fill="#e0e4fb" />
+                            <rect x="182" y="114" width="24" height="18" rx="4" fill="#e0e4fb" />
+                            <rect x="222" y="114" width="24" height="18" rx="4" fill="#10b981" fill-opacity="0.25" />
+                            <rect x="198" y="144" width="32" height="34" rx="6" fill="#eef0fc" />
+                            <rect x="78" y="46" width="96" height="46" rx="12" fill="#ffffff" />
+                            <rect x="90" y="58" width="18" height="18" rx="6" fill="#d1fae5" />
+                            <path d="M95 67 L98 70 L104 63" stroke="#059669" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
+                            <rect x="116" y="60" width="44" height="6" rx="3" fill="#1e293b" />
+                            <rect x="116" y="71" width="32" height="5" rx="2.5" fill="#94a3b8" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="col-lg-7">
+                    <div style="font-size:12.5px; font-weight:600; color:#5d65c9; margin-bottom:6px;">Start Your Search</div>
+                    <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:23px; font-weight:700; color:#111827; margin-bottom:8px;">
+                        Select a department to view open beds
+                    </h2>
+                    <p class="text-muted mb-0" style="font-size:14.5px; line-height:1.6;">
+                        Choose any specialized care unit above to view nearby hospitals with open capacity ranked by estimated arrival time from your current location.
+                    </p>
+                </div>
+            </div>
+        </section>
+    }
+    else if (Model.Results.Count == 0)
+    {
+        <section class="ml-beds-panel d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+            <div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:18px; font-weight:700; color:#111827; margin-bottom:4px;">
+                    No matching hospitals found
+                </h2>
+                <p class="text-muted mb-0" style="font-size:14px;">
+                    No hospitals with available beds matched your selected department, filters, or arrival time limit from your browser location.
+                </p>
+            </div>
+            <button type="button" onclick="resetFilters()" class="ml-reset-btn" style="width:auto; white-space:nowrap;">
+                Reset Filters
+            </button>
+        </section>
+    }
+    else
+    {
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3 px-1">
+            <span class="text-muted" style="font-size: 14px;">
+                Showing <strong class="text-dark" style="font-variant-numeric: tabular-nums;">@Model.Results.Count</strong> hospital(s) for <strong class="text-dark">@Model.SelectedDepartment</strong>
+            </span>
+            <span class="text-muted" style="font-size: 12.5px;">Sorted by estimated arrival</span>
+        </div>
+
+        <div class="row g-4">
+            @for (var i = 0; i < Model.Results.Count; i++)
+            {
+                var hospital = Model.Results[i];
+                var isTop = i == 0;
+                var pct = Math.Min(100, (int)Math.Round(hospital.AvailableBedsCount / 8.0 * 100));
+
+                <div class="col-md-6">
+                    <article class="ml-hosp-card @(isTop ? "is-top" : "")">
+                        <div class="ml-hosp-head">
+                            <div class="d-flex justify-content-between align-items-start gap-3">
+                                <div class="d-flex align-items-start gap-3">
+                                    <span class="ml-hosp-icon" aria-hidden="true">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v4" /><path d="M14 14h-4" /><path d="M14 18h-4" /><path d="M14 8h-4" /><path d="M18 12h2a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2" /><path d="M18 22V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v18" /></svg>
+                                    </span>
+                                    <div>
+                                        <div class="ml-hosp-kicker">
+                                            @(isTop ? "Fastest Arrival · " : "")@(!string.IsNullOrWhiteSpace(hospital.HospitalTypeName) ? hospital.HospitalTypeName : "Partner Hospital")
+                                        </div>
+                                        <h2 class="ml-hosp-name">@hospital.HospitalName</h2>
+                                    </div>
+                                </div>
+
+                                <div class="ml-beds-count">
+                                    <span class="ml-beds-num">@hospital.AvailableBedsCount</span>
+                                    <span class="ml-beds-unit">Beds Open</span>
+                                    <div class="ml-capacity-track" aria-hidden="true">
+                                        <div class="ml-capacity-fill" style="width: @(pct)%;"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <p class="text-muted mt-3 mb-0 d-flex align-items-start gap-1" style="font-size: 13.5px;">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:2px; flex-shrink:0; opacity:0.75;"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" /><circle cx="12" cy="10" r="3" /></svg>
+                                <span>@hospital.Address</span>
+                            </p>
+                        </div>
+
+                        <div class="ml-hosp-body">
+                            <div class="ml-metrics-strip">
+                                <div class="ml-metric-cell">
+                                    <span class="ml-metric-label">Distance</span>
+                                    <span class="ml-metric-val">@hospital.DistanceKm km</span>
+                                </div>
+                                <div class="ml-metric-cell">
+                                    <span class="ml-metric-label">Est. Arrival</span>
+                                    <span class="ml-metric-val">@hospital.EstimatedArrivalMinutes min</span>
+                                </div>
+                            </div>
+
+                            <a asp-controller="Reservations"
+                               asp-action="Create"
+                               asp-route-hospitalId="@hospital.HospitalId"
+                               asp-route-departmentName="@Model.SelectedDepartment"
+                               asp-route-bedType="@Model.BedType"
+                               class="ml-reserve-btn">
+                                Reserve Bed &rarr;
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const latInput = document.getElementById('userLatInput');
+        const lngInput = document.getElementById('userLngInput');
+        const statusEl = document.getElementById('locationStatus');
+        const iconEl = document.getElementById('locationIcon');
+        const form = document.getElementById('searchBedsForm');
+        const deptSelect = document.getElementById('SelectedDepartment');
+
+        function setLocationUi(state, message) {
+            statusEl.textContent = message;
+            if (!iconEl) return;
+            iconEl.className = 'd-inline-flex align-items-center ';
+            if (state === 'active') {
+                iconEl.className += 'text-success';
+            } else if (state === 'loading') {
+                iconEl.className += 'text-primary';
+            } else {
+                iconEl.className += 'text-warning';
+            }
+        }
+
+        function applySavedLocation() {
+            const savedLat = sessionStorage.getItem('malazBrowserLat');
+            const savedLng = sessionStorage.getItem('malazBrowserLng');
+            if (savedLat && savedLng) {
+                latInput.value = savedLat;
+                lngInput.value = savedLng;
+                setLocationUi('active', 'Browser location active');
+                return true;
+            }
+            return false;
+        }
+
+        function submitWithBrowserLocation() {
+            applySavedLocation();
+            form.submit();
+        }
+
+        function pickDepartment(deptName) {
+            if (deptSelect) {
+                deptSelect.value = deptName;
+            }
+            submitWithBrowserLocation();
+        }
+
+        function resetFilters() {
+            const hospitalTypeSelect = document.getElementById('HospitalTypeId');
+            const bedTypeSelect = document.getElementById('BedType');
+            if (hospitalTypeSelect) hospitalTypeSelect.value = '';
+            if (bedTypeSelect) bedTypeSelect.value = '';
+            submitWithBrowserLocation();
+        }
+
+        function requestBrowserLocation(forceSubmit) {
+            if (!navigator.geolocation) {
+                setLocationUi('warning', 'Geolocation is not supported by this browser');
+                return;
+            }
+
+            setLocationUi('loading', 'Detecting browser location...');
+
+            navigator.geolocation.getCurrentPosition(
+                function (pos) {
+                    const newLat = pos.coords.latitude.toString();
+                    const newLng = pos.coords.longitude.toString();
+                    const prevLat = latInput.value;
+                    const prevLng = lngInput.value;
+
+                    sessionStorage.setItem('malazBrowserLat', newLat);
+                    sessionStorage.setItem('malazBrowserLng', newLng);
+
+                    latInput.value = newLat;
+                    lngInput.value = newLng;
+                    setLocationUi('active', 'Browser location active');
+
+                    const changed = prevLat !== newLat || prevLng !== newLng;
+                    if (deptSelect && deptSelect.value && (forceSubmit || changed)) {
+                        form.submit();
+                    }
+                },
+                function (err) {
+                    if (err && err.code === err.PERMISSION_DENIED) {
+                        setLocationUi('warning', 'Location permission denied in browser');
+                    } else {
+                        setLocationUi('warning', 'Unable to retrieve browser location');
+                    }
+                },
+                { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 }
+            );
+        }
+
+        document.getElementById('detectLocationBtn').addEventListener('click', function () {
+            requestBrowserLocation(true);
+        });
+
+        (function init() {
+            const hasSaved = applySavedLocation();
+            if (!hasSaved) {
+                requestBrowserLocation(false);
+            }
+        })();
+    </script>
+}

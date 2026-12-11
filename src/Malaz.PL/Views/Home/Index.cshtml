@@ -1,0 +1,515 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .ml-home-wrap {
+        padding: 24px 0 44px;
+        font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    }
+
+    /* Large Split Hero Carousel */
+    .ml-hero-carousel {
+        border-radius: 28px;
+        background: #ffffff;
+        box-shadow: 0 28px 64px -12px rgba(45, 42, 95, 0.20);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        overflow: hidden;
+        margin-bottom: 36px;
+    }
+
+    .ml-hero-slide-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 500px;
+    }
+
+    .ml-hero-content {
+        padding: 46px 48px 54px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        background: #ffffff;
+    }
+
+    .ml-hero-kicker {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 12.5px;
+        font-weight: 600;
+        color: #5d65c9;
+        margin-bottom: 18px;
+    }
+
+    .ml-hero-kicker-dot {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #bcc3f5 0%, #7d86dc 100%);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+    .ml-hero-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+        line-height: 1.14;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #111827;
+        margin: 0 0 16px;
+        text-wrap: balance;
+    }
+
+    .ml-hero-desc {
+        font-size: 15.5px;
+        line-height: 1.65;
+        color: #4b5563;
+        margin: 0 0 28px;
+        max-width: 480px;
+    }
+
+    .ml-hero-media {
+        position: relative;
+        min-height: 500px;
+        background: linear-gradient(145deg, #bcc3f5 0%, #8d97e6 100%);
+    }
+
+    .ml-hero-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .ml-hero-scrim {
+        position: absolute;
+        inset: auto 0 0 0;
+        padding: 40px 24px 18px;
+        background: linear-gradient(to top, rgba(15, 23, 42, 0.72), transparent);
+        color: rgba(255, 255, 255, 0.95);
+        font-size: 12.5px;
+        font-weight: 500;
+    }
+
+    .ml-btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 24px;
+        border-radius: 10px;
+        background-color: #5d65c9;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 10px 22px rgba(93, 101, 201, 0.28);
+        transition: background-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .ml-btn-primary:hover {
+        background-color: #4d55b8;
+        transform: translateY(-1px);
+    }
+
+    .ml-btn-soft {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 13px 22px;
+        border-radius: 10px;
+        background-color: rgba(93, 101, 201, 0.10);
+        color: #4d55b8 !important;
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 14.5px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+    }
+
+    .ml-btn-soft:hover {
+        background-color: rgba(93, 101, 201, 0.16);
+    }
+
+    .ml-hero-carousel .carousel-indicators {
+        justify-content: flex-start;
+        margin-left: 48px;
+        margin-bottom: 18px;
+    }
+
+    .ml-hero-carousel .carousel-indicators [data-bs-target] {
+        width: 10px;
+        height: 8px;
+        border-radius: 999px;
+        background-color: #cbd5e1;
+        border: none;
+        opacity: 1;
+        transition: width 0.2s ease, background-color 0.2s ease;
+    }
+
+    .ml-hero-carousel .carousel-indicators .active {
+        width: 28px;
+        background-color: #5d65c9;
+    }
+
+    .ml-hero-carousel .carousel-control-prev,
+    .ml-hero-carousel .carousel-control-next {
+        width: 44px;
+        height: 44px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: rgba(255, 255, 255, 0.9);
+        border-radius: 50%;
+        opacity: 0.9;
+        margin: 0 14px;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.15);
+    }
+
+    .ml-hero-carousel .carousel-control-prev-icon,
+    .ml-hero-carousel .carousel-control-next-icon {
+        filter: invert(1) grayscale(100%);
+        width: 18px;
+        height: 18px;
+    }
+
+    /* Care Units Cards */
+    .ml-unit-card {
+        background: #ffffff;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 18px 42px -14px rgba(45, 42, 95, 0.14);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .ml-unit-media {
+        aspect-ratio: 16 / 10;
+        background: linear-gradient(145deg, #bcc3f5 0%, #8d97e6 100%);
+        overflow: hidden;
+    }
+
+    .ml-unit-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .ml-unit-body {
+        padding: 24px;
+        flex: 1;
+    }
+
+    .ml-unit-tag {
+        font-size: 12px;
+        font-weight: 600;
+        color: #5d65c9;
+        margin-bottom: 6px;
+    }
+
+    .ml-unit-title {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: #111827;
+        margin: 0 0 8px;
+    }
+
+    /* 3-Step Flow */
+    .ml-steps-surface {
+        background: #ffffff;
+        border-radius: 28px;
+        padding: 36px;
+        box-shadow: 0 20px 50px -14px rgba(45, 42, 95, 0.12);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        margin-top: 36px;
+    }
+
+    .ml-step-col {
+        border-top: 1px solid #e5e7eb;
+        padding-top: 20px;
+    }
+
+    .ml-step-col.first {
+        border-top-color: rgba(93, 101, 201, 0.45);
+    }
+
+    .ml-step-num {
+        font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+        font-size: 24px;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #5d65c9;
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    @@media (max-width: 991px) {
+        .ml-hero-slide-grid {
+            grid-template-columns: 1fr;
+            min-height: auto;
+        }
+        .ml-hero-content {
+            padding: 30px 24px 44px;
+        }
+        .ml-hero-media {
+            min-height: 260px;
+        }
+        .ml-hero-carousel .carousel-indicators {
+            margin-left: 24px;
+        }
+    }
+</style>
+
+<div class="ml-home-wrap">
+    <!-- Large Split Hero Carousel (Fast 2.8s Interval) -->
+    <div id="malazHeroCarousel" class="carousel slide ml-hero-carousel" data-bs-ride="carousel" data-bs-interval="2800">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#malazHeroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+            <button type="button" data-bs-target="#malazHeroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+            <button type="button" data-bs-target="#malazHeroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+        <div class="carousel-inner">
+            <!-- Slide 1 -->
+            <div class="carousel-item active" data-bs-interval="2800">
+                <div class="ml-hero-slide-grid">
+                    <div class="ml-hero-content">
+                        <div class="ml-hero-kicker">
+                            <span class="ml-hero-kicker-dot" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5z"/>
+                                </svg>
+                            </span>
+                            <span>Real-Time Bed Routing &middot; Live Network</span>
+                        </div>
+                        <h1 class="ml-hero-title">
+                            Find Available Emergency &amp; ICU Beds Instantly
+                        </h1>
+                        <p class="ml-hero-desc">
+                            Check live hospital bed availability across specialized medical departments and reserve a bed before arrival.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Beds" asp-action="Index" class="ml-btn-primary">
+                                View Available Beds
+                            </a>
+                            <a href="#care-units" class="ml-btn-soft">
+                                Key Care Units
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ml-hero-media">
+                        <img src="~/images/unit-icu-premium.jpg" alt="Modern hospital Intensive Care Unit suite" />
+                        <div class="ml-hero-scrim">Intensive Care &amp; Critical Bed Availability</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 2 -->
+            <div class="carousel-item" data-bs-interval="2800">
+                <div class="ml-hero-slide-grid">
+                    <div class="ml-hero-content">
+                        <div class="ml-hero-kicker">
+                            <span class="ml-hero-kicker-dot" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5z"/>
+                                </svg>
+                            </span>
+                            <span>Fast Coordination &middot; Hospital Reception</span>
+                        </div>
+                        <h2 class="ml-hero-title">
+                            Direct Hospital Reception Confirmation
+                        </h2>
+                        <p class="ml-hero-desc">
+                            Submit your reservation request in seconds so hospital reception teams can review and prepare the bed for admission.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Beds" asp-action="Index" class="ml-btn-primary">
+                                Check Available Beds
+                            </a>
+                            <a href="#care-units" class="ml-btn-soft">
+                                Explore Care Units
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ml-hero-media">
+                        <img src="~/images/about-hospital-reception.jpg" alt="Hospital reception coordinator confirming bed availability" />
+                        <div class="ml-hero-scrim">Admissions &amp; Reception Readiness</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 3 -->
+            <div class="carousel-item" data-bs-interval="2800">
+                <div class="ml-hero-slide-grid">
+                    <div class="ml-hero-content">
+                        <div class="ml-hero-kicker">
+                            <span class="ml-hero-kicker-dot" aria-hidden="true">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                                    <path d="M8 1.5a.75.75 0 0 1 .75.75v5h5a.75.75 0 0 1 0 1.5h-5v5a.75.75 0 0 1-1.5 0v-5h-5a.75.75 0 0 1 0-1.5h5v-5A.75.75 0 0 1 8 1.5z"/>
+                                </svg>
+                            </span>
+                            <span>Emergency Guidance &middot; Critical Care</span>
+                        </div>
+                        <h2 class="ml-hero-title">
+                            Every Minute Matters in Critical Care
+                        </h2>
+                        <p class="ml-hero-desc">
+                            Use Malaz to locate open capacity quickly while prioritizing immediate emergency transport for critical cases.
+                        </p>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a asp-controller="Home" asp-action="Contact" class="ml-btn-primary">
+                                Need Assistance?
+                            </a>
+                            <a asp-controller="Beds" asp-action="Index" class="ml-btn-soft">
+                                View Available Beds
+                            </a>
+                        </div>
+                    </div>
+                    <div class="ml-hero-media">
+                        <img src="~/images/hero-emergency-entrance.jpg" alt="Modern hospital emergency department entrance" />
+                        <div class="ml-hero-scrim">24/7 Emergency Routing &amp; Support</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#malazHeroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Previous</span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#malazHeroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon" aria-hidden="true"></span>
+            <span class="visually-hidden">Next</span>
+        </button>
+    </div>
+
+    <!-- Key Care Units (4 Units: Names & Descriptions) -->
+    <section id="care-units" class="mb-4">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <div>
+                <div style="font-size:12.5px; font-weight:600; color:#5d65c9; margin-bottom:4px;">Medical Departments</div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:26px; font-weight:700; color:#111827; margin:0;">
+                    Key Care Units
+                </h2>
+            </div>
+            <a asp-controller="Beds" asp-action="Index" style="font-size:14px; font-weight:600; color:#5d65c9; text-decoration:none;">
+                View All Available Beds &rarr;
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="ml-unit-card">
+                    <div class="ml-unit-media">
+                        <img src="~/images/unit-icu-premium.jpg" alt="Intensive Care Unit suite" />
+                    </div>
+                    <div class="ml-unit-body">
+                        <div class="ml-unit-tag">Critical Care</div>
+                        <h3 class="ml-unit-title">Intensive Care Unit</h3>
+                        <p class="text-muted mb-0" style="font-size:13.5px; line-height:1.6;">
+                            Continuous vital-signs monitoring, advanced life support, and high-dependency care for critical conditions.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="ml-unit-card">
+                    <div class="ml-unit-media">
+                        <img src="~/images/unit-neonatal-incubators.jpg" alt="Neonatal Incubators NICU" />
+                    </div>
+                    <div class="ml-unit-body">
+                        <div class="ml-unit-tag">Neonatal Care</div>
+                        <h3 class="ml-unit-title">Neonatal Incubators</h3>
+                        <p class="text-muted mb-0" style="font-size:13.5px; line-height:1.6;">
+                            Temperature-controlled incubators and specialized respiratory support dedicated to newborns and premature infants.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="ml-unit-card">
+                    <div class="ml-unit-media">
+                        <img src="~/images/unit-emergency-bay.jpg" alt="Emergency triage and stabilization bay" />
+                    </div>
+                    <div class="ml-unit-body">
+                        <div class="ml-unit-tag">Urgent Triage</div>
+                        <h3 class="ml-unit-title">Emergency</h3>
+                        <p class="text-muted mb-0" style="font-size:13.5px; line-height:1.6;">
+                            Immediate triage, rapid stabilization bays, and acute trauma readiness for urgent medical arrivals.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+                <div class="ml-unit-card">
+                    <div class="ml-unit-media">
+                        <img src="~/images/unit-burns-care.jpg" alt="Specialized burn care suite" />
+                    </div>
+                    <div class="ml-unit-body">
+                        <div class="ml-unit-tag">Specialized Care</div>
+                        <h3 class="ml-unit-title">Burns</h3>
+                        <p class="text-muted mb-0" style="font-size:13.5px; line-height:1.6;">
+                            Sterile isolation suites and climate-regulated recovery care tailored for acute and specialized burn treatment.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Simple 3-Step Flow -->
+    <section id="how-it-works" class="ml-steps-surface">
+        <div class="d-flex justify-content-between align-items-end flex-wrap gap-2 mb-4">
+            <div>
+                <div style="font-size:12.5px; font-weight:600; color:#5d65c9; margin-bottom:4px;">How It Works</div>
+                <h2 style="font-family:'Plus Jakarta Sans',sans-serif; font-size:26px; font-weight:700; color:#111827; margin:0;">
+                    Simple 3-Step Flow
+                </h2>
+            </div>
+            <a asp-controller="Account" asp-action="Register" class="ml-btn-soft" style="padding:9px 16px; font-size:13px;">
+                Create Patient Account
+            </a>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="ml-step-col first">
+                    <span class="ml-step-num">01.</span>
+                    <h3 class="ml-unit-title">Check Availability</h3>
+                    <p class="text-muted mb-0" style="font-size:14.5px; line-height:1.6;">
+                        Find a hospital and department with an available bed in real time.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ml-step-col">
+                    <span class="ml-step-num">02.</span>
+                    <h3 class="ml-unit-title">Request Reservation</h3>
+                    <p class="text-muted mb-0" style="font-size:14.5px; line-height:1.6;">
+                        Submit your booking request linked directly to your verified profile.
+                    </p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="ml-step-col">
+                    <span class="ml-step-num">03.</span>
+                    <h3 class="ml-unit-title">Reception Confirmation</h3>
+                    <p class="text-muted mb-0" style="font-size:14.5px; line-height:1.6;">
+                        Hospital staff review and confirm the bed before arrival for admission.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+</div>
