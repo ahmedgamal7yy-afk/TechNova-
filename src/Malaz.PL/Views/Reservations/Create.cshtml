@@ -1,0 +1,47 @@
+@model Malaz.PL.ViewModels.Reservations.CreateReservationViewModel
+@{
+    ViewData["Title"] = "Reserve Bed";
+}
+
+<h1 class="h3 mb-3">Reserve a Bed</h1>
+
+@if (Model.Beds.Count == 0)
+{
+    <div class="alert alert-warning">No available beds right now. Please search again.</div>
+    <a asp-controller="Beds" asp-action="Index" class="btn btn-outline-secondary">Back to search</a>
+}
+else
+{
+    var hospital = Model.Beds[0].Department.Hospital;
+
+    <p class="mb-1"><strong>@hospital.Name</strong> - @Model.DepartmentName</p>
+    <p class="text-muted">@hospital.Address</p>
+
+    <form asp-action="Create" method="post" style="max-width: 420px;">
+        <input type="hidden" name="userLat" id="userLat" value="30.5595" />
+        <input type="hidden" name="userLng" id="userLng" value="31.0118" />
+
+        <label for="bedId" class="form-label">Bed</label>
+        <select name="bedId" id="bedId" class="form-select mb-3">
+            @foreach (var bed in Model.Beds)
+            {
+                <option value="@bed.Id">@bed.BedCode (@bed.BedType)</option>
+            }
+        </select>
+
+        <button type="submit" class="btn btn-primary">Confirm Reservation</button>
+        <a asp-controller="Beds" asp-action="Index" class="btn btn-link">Back</a>
+    </form>
+}
+
+@section Scripts {
+    <script>
+        // Location saved by the bed search page
+        const lat = sessionStorage.getItem('malazBrowserLat');
+        const lng = sessionStorage.getItem('malazBrowserLng');
+        if (lat && lng && document.getElementById('userLat')) {
+            document.getElementById('userLat').value = lat;
+            document.getElementById('userLng').value = lng;
+        }
+    </script>
+}

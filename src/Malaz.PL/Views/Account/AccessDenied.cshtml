@@ -1,0 +1,76 @@
+﻿@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<style>
+    .ad-box {
+        max-width: 440px;
+        margin: 60px auto;
+        padding: 32px 24px;
+        text-align: center;
+        background: #fff;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+        font-family: system-ui, -apple-system, sans-serif;
+    }
+    .ad-icon {
+        width: 56px;
+        height: 56px;
+        margin: 0 auto 16px;
+        background: #fee2e2;
+        color: #dc2626;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .ad-title {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 700;
+        color: #111827;
+    }
+    .ad-text {
+        margin: 0 0 24px;
+        font-size: 15px;
+        color: #6b7280;
+        line-height: 1.5;
+    }
+    .ad-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #dc2626;
+        color: #fff;
+        text-decoration: none;
+        border-radius: 8px;
+        font-size: 14px;
+        font-weight: 600;
+        border: none;
+        cursor: pointer;
+    }
+    .ad-btn:hover {
+        background: #b91c1c;
+        color: #fff;
+    }
+    .ad-btn-secondary {
+        background: #f3f4f6;
+        color: #374151;
+        margin-left: 8px;
+    }
+    .ad-btn-secondary:hover {
+        background: #e5e7eb;
+        color: #111827;
+    }
+</style>
+
+<div class="ad-box">
+    <div class="ad-icon">
+        <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" fill="currentColor" viewBox="0 0 16 16">
+            <path d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
+        </svg>
+    </div>
+    <h1 class="ad-title">Access Denied</h1>
+    <p class="ad-text">You do not have permission to access this resource.</p>
+    <a asp-controller="Home" asp-action="Index" class="ad-btn">Back to Home</a>
+    <button type="button" onclick="history.back()" class="ad-btn ad-btn-secondary">Go Back</button>
+</div>

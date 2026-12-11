@@ -1,0 +1,82 @@
+﻿@model Malaz.PL.ViewModels.Admin.HospitalFormViewModel
+
+@{
+    var isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Edit Hospital" : "Add Hospital";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="ad-wrap">
+    <div class="ad-head">
+        <div>
+            <div class="ad-kicker">Hospitals</div>
+            <h1 class="ad-title">@ViewData["Title"]</h1>
+        </div>
+    </div>
+
+    <div class="ad-form-card">
+        <form method="post"
+              asp-action="@(isEdit ? "Edit" : "Create")"
+              asp-route-id="@(isEdit ? Model.Id : (int?)null)">
+
+            <div asp-validation-summary="ModelOnly" class="ad-alert ad-alert-error"></div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="Name"></label>
+                <input class="ad-input" asp-for="Name" placeholder="e.g. Menoufia University Hospital" />
+                <span class="ad-error" asp-validation-for="Name"></span>
+            </div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="Address"></label>
+                <input class="ad-input" asp-for="Address" placeholder="Street, city" />
+                <span class="ad-error" asp-validation-for="Address"></span>
+            </div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="HospitalTypeId"></label>
+                <select class="ad-input" asp-for="HospitalTypeId" asp-items="Model.Types">
+                    <option value="0">-- Choose type --</option>
+                </select>
+                <span class="ad-error" asp-validation-for="HospitalTypeId"></span>
+                @if (Model.Types.Count == 0)
+                {
+                    <span class="ad-hint">
+                        No hospital types yet.
+                        <a asp-controller="AdminHospitalTypes" asp-action="Create">Add one first</a>.
+                    </span>
+                }
+            </div>
+
+            <div class="ad-row ad-field">
+                <div>
+                    <label class="ad-label" asp-for="Latitude"></label>
+                    <input class="ad-input" asp-for="Latitude" type="number" step="any" placeholder="30.5972" />
+                    <span class="ad-error" asp-validation-for="Latitude"></span>
+                </div>
+                <div>
+                    <label class="ad-label" asp-for="Longitude"></label>
+                    <input class="ad-input" asp-for="Longitude" type="number" step="any" placeholder="30.9876" />
+                    <span class="ad-error" asp-validation-for="Longitude"></span>
+                </div>
+            </div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="MaxArrivalMinutes"></label>
+                <input class="ad-input" asp-for="MaxArrivalMinutes" type="number" min="1" />
+                <span class="ad-hint">Patients farther than this (by estimated travel time) will not see this hospital.</span>
+                <span class="ad-error" asp-validation-for="MaxArrivalMinutes"></span>
+            </div>
+
+            <div class="ad-form-actions">
+                <button type="submit" class="ad-btn">@(isEdit ? "Save Changes" : "Add Hospital")</button>
+                <a class="ad-btn ad-btn-ghost" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

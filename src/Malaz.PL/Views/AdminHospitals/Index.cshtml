@@ -1,0 +1,77 @@
+﻿@model List<Malaz.BLL.DTOs.HospitalAdminDto>
+
+@{
+    ViewData["Title"] = "Hospitals";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="ad-wrap">
+    <div class="ad-head">
+        <div>
+            <div class="ad-kicker">Administration</div>
+            <h1 class="ad-title">Hospitals</h1>
+            <p class="ad-sub">Hospitals that appear in the patient bed search.</p>
+        </div>
+        <div class="d-flex gap-2">
+            <a class="ad-btn ad-btn-ghost" asp-controller="Admin" asp-action="Index">Back</a>
+            <a class="ad-btn" asp-action="Create"><i class="fa-solid fa-plus"></i> Add Hospital</a>
+        </div>
+    </div>
+
+    <partial name="_AdminAlerts" />
+
+    @if (Model.Count == 0)
+    {
+        <div class="ad-table-wrap">
+            <div class="ad-empty">No hospitals yet. Click "Add Hospital" to create the first one.</div>
+        </div>
+    }
+    else
+    {
+        <div class="ad-table-wrap">
+            <table class="ad-table">
+                <thead>
+                    <tr>
+                        <th>Hospital</th>
+                        <th>Type</th>
+                        <th>Max arrival</th>
+                        <th>Departments</th>
+                        <th>Status</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td>
+                                @item.Name
+                                <div class="ad-cell-sub">@item.Address</div>
+                            </td>
+                            <td>@item.TypeName</td>
+                            <td>@item.MaxArrivalMinutes min</td>
+                            <td><span class="ad-badge">@item.DepartmentsCount</span></td>
+                            <td>
+                                <span class="ad-badge @(item.IsActive ? "ad-badge-on" : "ad-badge-off")">
+                                    @(item.IsActive ? "Active" : "Inactive")
+                                </span>
+                            </td>
+                            <td>
+                                <div class="ad-actions">
+                                    <a class="ad-btn ad-btn-ghost ad-btn-sm" asp-action="Edit" asp-route-id="@item.Id">Edit</a>
+                                    <form asp-action="SetActive" asp-route-id="@item.Id" method="post">
+                                        <input type="hidden" name="active" value="@((!item.IsActive).ToString().ToLower())" />
+                                        <button type="submit" class="ad-btn ad-btn-sm @(item.IsActive ? "ad-btn-danger" : "ad-btn-ghost")">
+                                            @(item.IsActive ? "Deactivate" : "Activate")
+                                        </button>
+                                    </form>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</div>

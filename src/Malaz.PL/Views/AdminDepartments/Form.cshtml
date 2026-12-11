@@ -1,0 +1,64 @@
+﻿@model Malaz.PL.ViewModels.Admin.DepartmentFormViewModel
+
+@{
+    var isEdit = Model.Id > 0;
+    ViewData["Title"] = isEdit ? "Rename Department" : "Add Department";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="ad-wrap">
+    <div class="ad-head">
+        <div>
+            <div class="ad-kicker">Departments</div>
+            <h1 class="ad-title">@ViewData["Title"]</h1>
+        </div>
+    </div>
+
+    <div class="ad-form-card">
+        <form method="post"
+              asp-action="@(isEdit ? "Edit" : "Create")"
+              asp-route-id="@(isEdit ? Model.Id : (int?)null)">
+
+            <div asp-validation-summary="ModelOnly" class="ad-alert ad-alert-error"></div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="HospitalId"></label>
+                @if (isEdit)
+                {
+                    <input type="hidden" asp-for="HospitalId" />
+                    <input class="ad-input" value="@Model.HospitalName" disabled />
+                }
+                else
+                {
+                    <select class="ad-input" asp-for="HospitalId" asp-items="Model.Hospitals">
+                        <option value="0">-- Choose hospital --</option>
+                    </select>
+                    <span class="ad-error" asp-validation-for="HospitalId"></span>
+                    @if (Model.Hospitals.Count == 0)
+                    {
+                        <span class="ad-hint">
+                            No hospitals yet.
+                            <a asp-controller="AdminHospitals" asp-action="Create">Add one first</a>.
+                        </span>
+                    }
+                }
+            </div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="Name"></label>
+                <input class="ad-input" asp-for="Name" placeholder="e.g. ICU" />
+                <span class="ad-error" asp-validation-for="Name"></span>
+            </div>
+
+            <div class="ad-form-actions">
+                <button type="submit" class="ad-btn">@(isEdit ? "Save Changes" : "Add Department")</button>
+                <a class="ad-btn ad-btn-ghost" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

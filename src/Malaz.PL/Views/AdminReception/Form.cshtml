@@ -1,0 +1,86 @@
+﻿@model Malaz.PL.ViewModels.Admin.ReceptionAccountFormViewModel
+
+@{
+    ViewData["Title"] = "Add Reception Account";
+}
+
+<link rel="stylesheet" href="~/css/admin.css" asp-append-version="true" />
+
+<div class="ad-wrap">
+    <div class="ad-head">
+        <div>
+            <div class="ad-kicker">Reception Accounts</div>
+            <h1 class="ad-title">@ViewData["Title"]</h1>
+        </div>
+    </div>
+
+    <div class="ad-form-card">
+        <form method="post" asp-action="Create">
+
+            <div asp-validation-summary="ModelOnly" class="ad-alert ad-alert-error"></div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="HospitalId"></label>
+                <select class="ad-input" asp-for="HospitalId" asp-items="Model.Hospitals">
+                    <option value="0">-- Choose hospital --</option>
+                </select>
+                <span class="ad-error" asp-validation-for="HospitalId"></span>
+                @if (Model.Hospitals.Count == 0)
+                {
+                    <span class="ad-hint">
+                        No active hospitals yet.
+                        <a asp-controller="AdminHospitals" asp-action="Create">Add one first</a>.
+                    </span>
+                }
+            </div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="FullName"></label>
+                <input class="ad-input" asp-for="FullName" placeholder="e.g. Sara Mahmoud" />
+                <span class="ad-error" asp-validation-for="FullName"></span>
+            </div>
+
+            <div class="ad-row ad-field">
+                <div>
+                    <label class="ad-label" asp-for="NationalId"></label>
+                    <input class="ad-input" asp-for="NationalId" placeholder="14 digits" />
+                    <span class="ad-error" asp-validation-for="NationalId"></span>
+                </div>
+                <div>
+                    <label class="ad-label" asp-for="PhoneNumber"></label>
+                    <input class="ad-input" asp-for="PhoneNumber" placeholder="optional" />
+                    <span class="ad-error" asp-validation-for="PhoneNumber"></span>
+                </div>
+            </div>
+
+            <div class="ad-field">
+                <label class="ad-label" asp-for="Email"></label>
+                <input class="ad-input" asp-for="Email" type="email" placeholder="name@hospital.com" />
+                <span class="ad-error" asp-validation-for="Email"></span>
+            </div>
+
+            <div class="ad-row ad-field">
+                <div>
+                    <label class="ad-label" asp-for="Password"></label>
+                    <input class="ad-input" asp-for="Password" />
+                    <span class="ad-hint">At least 6 characters, including a number.</span>
+                    <span class="ad-error" asp-validation-for="Password"></span>
+                </div>
+                <div>
+                    <label class="ad-label" asp-for="ConfirmPassword"></label>
+                    <input class="ad-input" asp-for="ConfirmPassword" />
+                    <span class="ad-error" asp-validation-for="ConfirmPassword"></span>
+                </div>
+            </div>
+
+            <div class="ad-form-actions">
+                <button type="submit" class="ad-btn">Create Account</button>
+                <a class="ad-btn ad-btn-ghost" asp-action="Index">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
